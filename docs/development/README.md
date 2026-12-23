@@ -12,6 +12,8 @@ pytest
 ruff check src tests
 ruff format --check src tests
 mypy
+python -m pip install --upgrade 'setuptools>=84.1.0'
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Provider adapters are installed as sibling local packages during development. Their unit tests use injected fake asynchronous SDK clients and must not require ambient cloud credentials. Live checks remain separate, explicit jobs and must use a dedicated non-production account, project, or subscription.
