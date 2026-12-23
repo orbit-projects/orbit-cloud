@@ -102,6 +102,8 @@ Rust runtime is not included without a concrete workload and measured benefit. T
 Read the [architecture](docs/architecture/overview.md), [operations](docs/operations/README.md),
 [security](docs/security/overview.md), and [development](docs/development/README.md) guides.
 
+See the [changelog](CHANGELOG.md) for notable user-facing changes.
+
 ```bash
 python -m pip install -e '.[dev]' build
 pytest
