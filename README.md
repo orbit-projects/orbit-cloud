@@ -14,6 +14,9 @@ orbit-cloud
 **Status:** unpublished v0.1.0-alpha review candidate. The contract and three adapter implementations are under active development.
 This does not imply live cloud validation, production certification, or release readiness.
 
+The Python package supports Python 3.11 through 3.14. Review the [changelog](CHANGELOG.md) and the
+selected provider adapter's compatibility guidance when upgrading.
+
 ## Install
 
 Install the capability and the provider you use:
