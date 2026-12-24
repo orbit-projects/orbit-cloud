@@ -19,10 +19,10 @@ selected provider adapter's compatibility guidance when upgrading.
 
 ## Install
 
-Install the capability and the provider you use:
+From the Orbit workspace root, install the capability and the provider you use:
 
 ```bash
-python -m pip install orbit-cloud orbit-cloud-aws
+python -m pip install -e ./orbit-cloud -e ./orbit-cloud-aws
 ```
 
 ## Use the common contract
