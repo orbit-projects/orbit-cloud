@@ -4,6 +4,8 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Document local workspace installation because the capability and provider are not available on
   public PyPI.
 - Define a provider-neutral asynchronous contract for read-only cloud resource inventory, with

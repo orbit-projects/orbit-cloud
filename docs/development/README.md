@@ -25,17 +25,18 @@ These checks cover only the provider-neutral contract; they do not verify any cl
 ## Release readiness
 
 The package manifest currently declares `0.2.0a1`. CI validates the Python 3.11–3.14 matrix,
-audits dependencies, and builds a wheel and source distribution, but has no package-publishing job.
-These checks do not establish installation from built artifacts, adapter compatibility on a package
-index, or release provenance.
+audits dependencies, builds both distributions, and installs each archive into a separate temporary
+target without resolving dependencies before verifying imports. There is no package-publishing job;
+these checks do not establish adapter compatibility on a package index or release provenance.
 
 Before a release:
 
 - Update the package version and changelog. Review Python support, Pydantic and development-tool
   bounds, license metadata, and the packaged README.
 - Require hosted CI, dependency auditing, and both distribution builds on the exact release commit.
-- Install and exercise the wheel and source distribution in a clean environment. Inspect archive
-  contents and metadata, including `Requires-Python` and dependency constraints.
+- Install and exercise the wheel and source distribution in a clean environment against the
+  declared dependencies. Inspect archive contents and metadata, including `Requires-Python` and
+  dependency constraints.
 - Check each supported AWS, Azure, and GCP adapter's declared Orbit Cloud range against the candidate
   version and verify that compatible distributions exist on the configured package index. Test the
   provider-neutral contract using deterministic clients; document provider-backed evidence
