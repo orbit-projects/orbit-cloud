@@ -4,6 +4,7 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Preserve valid punctuation in provider-native resource IDs, including IAM ARN names.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Document local workspace installation because the capability and provider are not available on

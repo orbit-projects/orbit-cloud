@@ -39,6 +39,7 @@ _MAX_LOCATIONS = 100
 _MAX_LABELS = 64
 _MAX_LABEL_TEXT = 256
 _IDENTIFIER = re.compile(r"(?:[A-Za-z0-9]|/)[A-Za-z0-9:._/+_-]{0,2047}\Z")
+_RESOURCE_ID = re.compile(r"(?:[A-Za-z0-9]|/)[A-Za-z0-9:.,@+=/_-]{0,2047}\Z")
 _PROVIDER = re.compile(r"[a-z][a-z0-9-]{0,63}\Z")
 
 
@@ -83,12 +84,20 @@ class CloudResource(BaseModel):
             value = _bounded_text(value, field=field_name, maximum=maximum)
         return value
 
-    @field_validator("resource_id", "resource_type")
+    @field_validator("resource_id")
     @classmethod
-    def validate_identifiers(cls, value: str) -> str:
-        """Reject unsupported characters in resource identifiers and types."""
-        if _IDENTIFIER.fullmatch(value) is None:
+    def validate_resource_id(cls, value: str) -> str:
+        """Preserve provider-native IDs, including valid punctuation used by cloud ARNs."""
+        if _RESOURCE_ID.fullmatch(value) is None:
             raise ValueError("Resource identifiers contain unsupported characters.")
+        return value
+
+    @field_validator("resource_type")
+    @classmethod
+    def validate_resource_type(cls, value: str) -> str:
+        """Reject unsupported characters in normalized resource type identifiers."""
+        if _IDENTIFIER.fullmatch(value) is None:
+            raise ValueError("Resource types contain unsupported characters.")
         return value
 
     @field_validator("labels")
