@@ -67,6 +67,17 @@ def test_resource_copies_and_freezes_labels() -> None:
     assert resource.model_dump(mode="json")["labels"] == {"environment": "staging"}
 
 
+def test_resource_id_preserves_valid_aws_iam_name_characters() -> None:
+    resource_id = "arn:aws:iam::123456789012:user/platform/alice+oncall@example.com"
+    resource = CloudResource(
+        provider="aws",
+        resource_id=resource_id,
+        resource_type="iam:user",
+    )
+
+    assert resource.resource_id == resource_id
+
+
 @pytest.mark.parametrize(
     "values",
     [
