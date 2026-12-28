@@ -13,3 +13,4 @@ Notable user-facing changes are recorded here.
 - Return bounded normalized resource metadata and sanitized operation errors. Provider SDKs,
   credentials, query translation, network behavior, and client lifecycle remain adapter concerns.
 - Document the supported Python 3.11–3.14 range and adapter upgrade guidance.
+- Include the IBM Cloud Global Search adapter and its billing-account scope in the provider map.
