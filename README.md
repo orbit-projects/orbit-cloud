@@ -8,10 +8,11 @@ translation, provider errors, and client lifecycle.
 orbit-cloud
 ├── orbit-cloud-aws
 ├── orbit-cloud-gcp
-└── orbit-cloud-azure
+├── orbit-cloud-azure
+└── orbit-cloud-ibm
 ```
 
-**Status:** unpublished v0.1.0-alpha review candidate. The contract and three adapter implementations are under active development.
+**Status:** unpublished v0.1.0-alpha review candidate. The contract and four adapter implementations are under active development.
 This does not imply live cloud validation, production certification, or release readiness.
 
 The Python package supports Python 3.11 through 3.14. Review the [changelog](CHANGELOG.md) and the
@@ -52,10 +53,10 @@ finally:
     await provider.aclose()
 ```
 
-`scope` is an opaque provider-native identifier: a Resource Explorer view ARN for AWS, a project,
-folder, or organization path for Google Cloud, or a subscription identifier for Azure. Continue
-pagination with the returned `next_page_token` and the exact same scope and filters. Tokens are
-opaque, provider-specific, bounded, and should not be logged.
+`scope` is a provider-native identifier: a Resource Explorer view ARN for AWS, a project, folder,
+or organization path for Google Cloud, a subscription identifier for Azure, or a billing account
+ID for IBM Cloud. Continue pagination with the returned `next_page_token` and the exact same scope
+and filters. Tokens are opaque, provider-specific, bounded, and should not be logged.
 
 The common result contains only normalized resource ID, type, display name, location, and optionally
 bounded labels. The initial adapters omit labels and raw provider payloads to limit disclosure.
@@ -89,6 +90,8 @@ credentials; live behavior still needs validation in a dedicated non-production 
   `cloudasset.assets.searchAllResources` on the requested scope.
 - [`orbit-cloud-azure`](https://github.com/orbit-projects/orbit-cloud-azure) queries Azure Resource
   Graph using the async Azure SDK and an async Azure identity credential.
+- [`orbit-cloud-ibm`](https://github.com/orbit-projects/orbit-cloud-ibm) queries IBM Cloud Global
+  Search with an async HTTP client and IAM API-key token exchange.
 
 The separate `orbit-storage` capability and its S3, GCS, and Azure Blob adapters continue to own
 object storage. They do not depend on `orbit-cloud`.

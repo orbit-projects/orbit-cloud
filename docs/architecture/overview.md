@@ -14,7 +14,8 @@ Orbit application
 └── one or more explicitly selected adapters
     ├── orbit-cloud-aws
     ├── orbit-cloud-gcp
-    └── orbit-cloud-azure
+    ├── orbit-cloud-azure
+    └── orbit-cloud-ibm
 ```
 
 ## Common contract
@@ -44,6 +45,7 @@ lazily, bounded by adapter concurrency and request timeouts, and closed by `aclo
   consistency controlled by AWS configuration.
 - Google Cloud Asset Inventory provides scoped resource search and server-side type/location filters.
 - Azure Resource Graph provides scoped resource queries and provider continuation tokens.
+- IBM Cloud Global Search provides account-scoped resource results and provider cursors.
 
 These services differ in coverage, indexing delay, permissions, and pagination. The common model
 does not erase those differences. Provider-specific guides document setup and limitations.
