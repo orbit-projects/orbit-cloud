@@ -18,9 +18,8 @@ pip-audit --skip-editable --progress-spinner off
 
 Provider adapters are installed as sibling local packages during development. Their unit tests use injected fake asynchronous SDK clients and must not require ambient cloud credentials. Live checks remain separate, explicit jobs and must use a dedicated non-production account, project, or subscription.
 
-The current local quality matrix passes on CPython 3.11, 3.12, 3.13, and 3.14: all 15 contract
-tests, Ruff lint and format checks, strict mypy, and wheel/sdist builds pass on each interpreter.
-These checks cover only the provider-neutral contract; they do not verify any cloud API or hosted CI.
+The package tests cover the provider-neutral contract with deterministic clients. They do not
+verify cloud APIs or deployment behavior. Check the hosted workflow for current CI status.
 
 ## Release readiness
 
