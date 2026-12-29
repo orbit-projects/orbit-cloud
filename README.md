@@ -12,19 +12,16 @@ orbit-cloud
 └── orbit-cloud-ibm
 ```
 
-**Status:** unpublished v0.1.0-alpha review candidate. The contract and four adapter implementations are under active development.
-This does not imply live cloud validation, production certification, or release readiness.
+The four provider adapters implement this read-only inventory contract. Live cloud behavior and
+production operation still require provider-specific verification.
 
 The Python package supports Python 3.11 through 3.14. Review the [changelog](CHANGELOG.md) and the
 selected provider adapter's compatibility guidance when upgrading.
 
 ## Install
 
-From the Orbit workspace root, install the capability and the provider you use:
-
-```bash
-python -m pip install -e ./orbit-cloud -e ./orbit-cloud-aws
-```
+Install this capability and the provider adapter you use from the package sources configured for
+your application.
 
 ## Use the common contract
 

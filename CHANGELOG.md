@@ -4,6 +4,10 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+### Documentation
+
+- Remove workspace installation instructions and current publication-status text.
+
 - Remove stale local test, lint, type-check, and build results from the development guide.
 - Preserve valid punctuation in provider-native resource IDs, including IAM ARN names.
 - Install the built wheel and source distribution into isolated targets and import the installed
